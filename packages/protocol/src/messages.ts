@@ -207,8 +207,6 @@ const MutableDaemonProviderConfigSchema = ProviderOverrideSchema.extend({
   models: z.array(MutableDaemonProviderModelSchema).optional(),
 }).passthrough();
 
-const MutableDaemonProviderConfigPatchKeys = new Set(Object.keys(ProviderOverrideSchema.shape));
-
 const MutableDaemonProviderPatchMapSchema = z
   .record(z.string(), MutableDaemonProviderConfigSchema)
   .superRefine((providers, ctx) => {
@@ -226,15 +224,6 @@ const MutableDaemonProviderPatchMapSchema = z
           path: [providerId, "label"],
           message: `Custom provider "${providerId}" must declare label.`,
         });
-      }
-      for (const key of Object.keys(provider)) {
-        if (!MutableDaemonProviderConfigPatchKeys.has(key)) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            path: [providerId, key],
-            message: `Unknown provider configuration field "${key}".`,
-          });
-        }
       }
     }
   });

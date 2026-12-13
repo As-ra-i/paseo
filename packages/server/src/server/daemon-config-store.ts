@@ -1281,6 +1281,9 @@ function mergePatchedProviderOverrides(
     if (entry?.extends !== undefined && !entry.label?.trim()) {
       throw new Error(`Custom provider "${providerId}" must declare label.`);
     }
+    if (entry?.extends === "acp" && (!entry.command || entry.command.length === 0)) {
+      throw new Error(`ACP provider "${providerId}" must declare command.`);
+    }
   }
   return mergedProviders;
 }
